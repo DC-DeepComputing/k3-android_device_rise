@@ -1,0 +1,24 @@
+// Copyright (C) 2026 DeepComputing (HK) Limited
+// SPDX-License-Identifier: Apache-2.0
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+genrule {
+    name: "gen_fstab_fml13v05",
+    srcs: ["fstab.in"],
+    out: ["fstab.fml13v05"],
+    // Storage = UFS (ufshc@c0e00000). Partitions are resolved through the
+    // generic /dev/block/by-name/* symlinks created from the GPT PARTLABEL;
+    // androidboot.boot_devices=soc/c0e00000.ufshc in BoardConfig.mk steers
+    // first-stage enumeration at the UFS host.
+    cmd: "cp $(in) $(out)",
+}
+
+prebuilt_etc {
+    name: "fstab.fml13v05",
+    src: ":gen_fstab_fml13v05",
+    vendor: true,
+    vendor_ramdisk_available: true,
+}

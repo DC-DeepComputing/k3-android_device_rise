@@ -6,7 +6,7 @@
 
 # Generate dtb.img from DTB files
 
-ifneq ($(filter k3%, $(TARGET_DEVICE)),)
+ifneq ($(filter k3% fml13v05%, $(TARGET_DEVICE)),)
 
 MKDTIMG := prebuilts/misc/linux-x86/libufdt/mkdtimg
 DTBIMAGE := $(PRODUCT_OUT)/dtb.img

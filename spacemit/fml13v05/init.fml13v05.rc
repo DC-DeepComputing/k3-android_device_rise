@@ -14,6 +14,13 @@ on boot
     chown system system /sys/class/backlight/backlight/brightness
     chmod 0664 /sys/class/backlight/backlight/brightness
 
+# The FML13V05 panel is dimmed over DP AUX: panel-edp registers
+# /sys/class/backlight/dp_aux_backlight.  That device only shows up after the
+# eDP panel probes (~4s), so grant access once the composer HAL is up.
+on property:init.svc.vendor.hwcomposer-3=running
+    chmod 0666 /sys/class/backlight/dp_aux_backlight/brightness
+    chmod 0666 /sys/class/backlight/dp_aux_backlight/bl_power
+
 on zygote-start
     # wpa_supplicant copies its runtime config out of
     # /vendor/etc/wifi/wpa_supplicant.conf on first start, but it cannot create

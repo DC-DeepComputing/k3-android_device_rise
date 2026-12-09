@@ -26,3 +26,15 @@ on zygote-start
     mkdir /data/vendor/wifi 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+
+# The eDP panel backlight is dimmed over DP AUX; panel-edp registers it as
+# /sys/class/backlight/dp_aux_backlight.  The device only appears after the
+# panel probes (~4s), which is later than 'on boot', so grant the composer HAL
+# access once the HAL is up (and again at boot completed as a fallback).
+on property:init.svc.vendor.hwcomposer-3=running
+    chmod 0666 /sys/class/backlight/dp_aux_backlight/brightness
+    chmod 0666 /sys/class/backlight/dp_aux_backlight/bl_power
+
+on property:sys.boot_completed=1
+    chmod 0666 /sys/class/backlight/dp_aux_backlight/brightness
+    chmod 0666 /sys/class/backlight/dp_aux_backlight/bl_power
